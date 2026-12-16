@@ -8,6 +8,7 @@ exports.verify = (req, res) => {
   const mode = req.query['hub.mode'];
   const token = req.query['hub.verify_token'];
   const challenge = req.query['hub.challenge'];
+  logger.debug({"Token": token, "config.whatsapp.verifyToken" : config.whatsapp.verifyToken}); 
   logger.debug({ mode, tokenMatched: token === config.whatsapp.verifyToken }, 'Received webhook verification request');
   if (mode === 'subscribe' && token === config.whatsapp.verifyToken) return res.status(200).send(challenge);
   return res.sendStatus(403);
