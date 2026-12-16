@@ -27,6 +27,11 @@ exports.receive = async (req, res) => {
     const event = await processor.enqueuePayload(req.body, req.rawBody);
     if (!event) throw new Error('Webhook inbox upsert returned no event document');
     const shouldProcess = !event.processedAt;
+
+    // Print the complete, untruncated JSON payload
+    console.log('Complete WhatsApp Webhook Payload:');
+    console.log(JSON.stringify(req.body, null, 2));
+    
     res.sendStatus(200);
     if (shouldProcess) setImmediate(() => processor.processEvent(event._id));
   } catch (error) {
